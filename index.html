@@ -638,14 +638,57 @@
         }
 
         /* Live Projects & Products Section */
+        .live-group {
+            margin-bottom: 3.5rem;
+        }
+
+        .live-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .live-group-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .live-group-header i {
+            font-size: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .live-group-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+        }
+
+        .live-group-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
         .live-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .live-grid-apps {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .live-grid-sites {
+            grid-template-columns: repeat(2, 1fr);
         }
 
         .live-card {
-            padding: 2.5rem;
+            padding: 2.2rem;
             display: flex;
             flex-direction: column;
             height: 100%;
@@ -660,8 +703,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             margin-bottom: 1.5rem;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .live-status-badge {
@@ -1158,6 +1202,9 @@
                 width: 320px;
                 height: 320px;
             }
+            .live-grid-apps {
+                grid-template-columns: repeat(2, 1fr);
+            }
             .skills-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -1224,7 +1271,7 @@
                 grid-template-columns: 1fr;
                 gap: 3rem;
             }
-            .live-grid, .cases-grid, .oss-grid {
+            .live-grid, .live-grid-apps, .live-grid-sites, .cases-grid, .oss-grid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
@@ -1404,79 +1451,142 @@
                 <h2 class="section-title" data-i18n="live-title">Live Projects & Products</h2>
                 <p class="section-subtitle" data-i18n="live-subtitle">Websites, SaaS applications, and AI products currently live in production.</p>
                 
-                <div class="live-grid">
-                    <!-- Live Project 1 -->
-                    <div class="glass-card live-card">
-                        <div class="live-card-top">
-                            <span class="live-status-badge">
-                                <span class="live-status-dot"></span>
-                                <span data-i18n="live-status">Live in Production</span>
-                            </span>
-                            <span class="live-url">encontreja.net</span>
-                        </div>
-                        <h3 data-i18n="live1-title">Encontre Já</h3>
-                        <p data-i18n="live1-desc">Digital service marketplace connecting clients with qualified professionals across multiple categories, built with a focus on conversion, reliability, and intuitive discovery.</p>
-                        <div class="live-tags">
-                            <span data-i18n="live-tag-marketplace">Marketplace</span>
-                            <span>Web Platform</span>
-                            <span data-i18n="live-tag-prod">Production</span>
-                        </div>
-                        <div class="live-actions">
-                            <a href="https://encontreja.net/" target="_blank" rel="noopener noreferrer" class="btn secondary">
-                                <span data-i18n="live-visit">Visit Website</span>
-                                <i class="fas fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
+                <!-- Apps -->
+                <div class="live-group">
+                    <div class="live-group-header">
+                        <i class="fas fa-layer-group"></i>
+                        <h3 data-i18n="live-group-apps">Apps</h3>
                     </div>
+                    <div class="live-grid live-grid-apps">
+                        <!-- App 1: PomoArch -->
+                        <div class="glass-card live-card">
+                            <div class="live-card-top">
+                                <span class="live-status-badge">
+                                    <span class="live-status-dot"></span>
+                                    <span data-i18n="live-status">Live in Production</span>
+                                </span>
+                                <span class="live-url">pomoarch.b92c.dev</span>
+                            </div>
+                            <h3 data-i18n="live-app1-title">PomoArch</h3>
+                            <p data-i18n="live-app1-desc">Minimalist, terminal/Arch Linux-inspired Pomodoro timer web application designed to help developers sustain deep focus and track daily productivity.</p>
+                            <div class="live-tags">
+                                <span data-i18n="live-tag-productivity">Productivity App</span>
+                                <span>React / Web</span>
+                                <span data-i18n="live-tag-prod">Production</span>
+                            </div>
+                            <div class="live-actions">
+                                <a href="https://pomoarch.b92c.dev/" target="_blank" rel="noopener noreferrer" class="btn secondary">
+                                    <span data-i18n="live-open-app">Open App</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
 
-                    <!-- Live Project 2 -->
-                    <div class="glass-card live-card">
-                        <div class="live-card-top">
-                            <span class="live-status-badge">
-                                <span class="live-status-dot"></span>
-                                <span data-i18n="live-status">Live in Production</span>
-                            </span>
-                            <span class="live-url">pomoarch.b92c.dev</span>
+                        <!-- App 2: Encontre Já -->
+                        <div class="glass-card live-card">
+                            <div class="live-card-top">
+                                <span class="live-status-badge">
+                                    <span class="live-status-dot"></span>
+                                    <span data-i18n="live-status">Live in Production</span>
+                                </span>
+                                <span class="live-url">encontreja.b92c.dev</span>
+                            </div>
+                            <h3 data-i18n="live-app2-title">Encontre Já</h3>
+                            <p data-i18n="live-app2-desc">Digital service marketplace connecting clients with qualified professionals across multiple categories, built with a focus on conversion, reliability, and intuitive discovery.</p>
+                            <div class="live-tags">
+                                <span data-i18n="live-tag-marketplace">Marketplace</span>
+                                <span>Web App</span>
+                                <span data-i18n="live-tag-prod">Production</span>
+                            </div>
+                            <div class="live-actions">
+                                <a href="https://encontreja.b92c.dev/" target="_blank" rel="noopener noreferrer" class="btn secondary">
+                                    <span data-i18n="live-open-app">Open App</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
                         </div>
-                        <h3 data-i18n="live2-title">PomoArch</h3>
-                        <p data-i18n="live2-desc">Minimalist, terminal/Arch Linux-inspired Pomodoro timer web application designed to help developers sustain deep focus and track daily productivity.</p>
-                        <div class="live-tags">
-                            <span data-i18n="live-tag-productivity">Productivity App</span>
-                            <span>React / Web</span>
-                            <span data-i18n="live-tag-prod">Production</span>
-                        </div>
-                        <div class="live-actions">
-                            <a href="https://pomoarch.b92c.dev/" target="_blank" rel="noopener noreferrer" class="btn secondary">
-                                <span data-i18n="live-visit">Visit Website</span>
-                                <i class="fas fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </div>
 
-                    <!-- Template for adding new live projects / AI demos:
-                    <div class="glass-card live-card">
-                        <div class="live-card-top">
-                            <span class="live-status-badge">
-                                <span class="live-status-dot"></span>
-                                <span data-i18n="live-status">Live in Production</span>
-                            </span>
-                            <span class="live-url">yourdomain.com</span>
-                        </div>
-                        <h3>Project Name</h3>
-                        <p>Concise description of the live product, AI agent workflow, or web application.</p>
-                        <div class="live-tags">
-                            <span>AI Agent</span>
-                            <span>LangGraph</span>
-                            <span>Production</span>
-                        </div>
-                        <div class="live-actions">
-                            <a href="https://yourdomain.com/" target="_blank" rel="noopener noreferrer" class="btn secondary">
-                                <span data-i18n="live-visit">Visit Website</span>
-                                <i class="fas fa-arrow-up-right-from-square"></i>
-                            </a>
+                        <!-- App 3: GB Hub — Gracie Barra -->
+                        <div class="glass-card live-card">
+                            <div class="live-card-top">
+                                <span class="live-status-badge">
+                                    <span class="live-status-dot"></span>
+                                    <span data-i18n="live-status">Live in Production</span>
+                                </span>
+                                <span class="live-url">gbapp.b92c.dev</span>
+                            </div>
+                            <h3 data-i18n="live-app3-title">GB Hub — Gracie Barra</h3>
+                            <p data-i18n="live-app3-desc">Management web application for Gracie Barra Jiu-Jitsu academies, streamlining student administration, attendance tracking, and daily operations.</p>
+                            <div class="live-tags">
+                                <span data-i18n="live-tag-saas">SaaS / Management</span>
+                                <span>Web App</span>
+                                <span data-i18n="live-tag-prod">Production</span>
+                            </div>
+                            <div class="live-actions">
+                                <a href="https://gbapp.b92c.dev/login" target="_blank" rel="noopener noreferrer" class="btn secondary">
+                                    <span data-i18n="live-open-app">Open App</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    -->
+                </div>
+
+                <!-- Sites -->
+                <div class="live-group">
+                    <div class="live-group-header">
+                        <i class="fas fa-globe"></i>
+                        <h3 data-i18n="live-group-sites">Websites</h3>
+                    </div>
+                    <div class="live-grid live-grid-sites">
+                        <!-- Site 1: Gracie Barra São Mateus -->
+                        <div class="glass-card live-card">
+                            <div class="live-card-top">
+                                <span class="live-status-badge">
+                                    <span class="live-status-dot"></span>
+                                    <span data-i18n="live-status">Live in Production</span>
+                                </span>
+                                <span class="live-url">gb-guriri.b92c.dev</span>
+                            </div>
+                            <h3 data-i18n="live-site1-title">Gracie Barra São Mateus</h3>
+                            <p data-i18n="live-site1-desc">Official website for Gracie Barra São Mateus (Guriri – ES), showcasing Jiu-Jitsu programs for all ages, class schedules, and trial class booking.</p>
+                            <div class="live-tags">
+                                <span data-i18n="live-tag-institutional">Institutional</span>
+                                <span>Landing Page</span>
+                                <span data-i18n="live-tag-prod">Production</span>
+                            </div>
+                            <div class="live-actions">
+                                <a href="https://gb-guriri.b92c.dev/" target="_blank" rel="noopener noreferrer" class="btn secondary">
+                                    <span data-i18n="live-visit">Visit Website</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Site 2: Agrimac Material de Construção -->
+                        <div class="glass-card live-card">
+                            <div class="live-card-top">
+                                <span class="live-status-badge">
+                                    <span class="live-status-dot"></span>
+                                    <span data-i18n="live-status">Live in Production</span>
+                                </span>
+                                <span class="live-url">agrimac.b92c.dev</span>
+                            </div>
+                            <h3 data-i18n="live-site2-title">Agrimac Material de Construção</h3>
+                            <p data-i18n="live-site2-desc">Institutional website for Agrimac in Guriri, São Mateus – ES (+31 years of history), highlighting building materials catalog, brand credibility, and direct customer service.</p>
+                            <div class="live-tags">
+                                <span data-i18n="live-tag-institutional">Institutional</span>
+                                <span data-i18n="live-tag-business">Local Business</span>
+                                <span data-i18n="live-tag-prod">Production</span>
+                            </div>
+                            <div class="live-actions">
+                                <a href="https://agrimac.b92c.dev/" target="_blank" rel="noopener noreferrer" class="btn secondary">
+                                    <span data-i18n="live-visit">Visit Website</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1521,19 +1631,19 @@
         <section id="projects">
             <div class="container">
                 <h2 class="section-title" data-i18n="oss-title">Featured Open Source</h2>
-                <p class="section-subtitle" data-i18n="oss-subtitle">My contributions to the developer community, focusing on container monitoring and LLM optimization.</p>
+                <p class="section-subtitle" data-i18n="oss-subtitle">My contributions to the developer community, focusing on AI agent infrastructure, Clean Architecture in Go, container monitoring, and LLM optimization.</p>
                 
                 <div class="oss-grid">
-                    <!-- Project 1 -->
+                    <!-- Project 1: GoWatch -->
                     <div class="glass-card oss-card">
                         <div class="oss-repo-info">
                             <i class="fab fa-github oss-icon"></i>
-                            <a href="https://github.com/b92c/gowatch" target="_blank" class="oss-github-link">
+                            <a href="https://github.com/b92c/gowatch" target="_blank" rel="noopener noreferrer" class="oss-github-link">
                                 <span data-i18n="visit-repo">View on GitHub</span>
                                 <i class="fas fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
-                        <h3 data-i18n="oss1-title">gowatch</h3>
+                        <h3 data-i18n="oss1-title">GoWatch</h3>
                         <p data-i18n="oss1-desc">A lightweight Docker container monitor for local microservices development. Tracks memory, CPU, and network resource consumption in real time directly from the CLI.</p>
                         <div class="oss-tags">
                             <span>Go</span>
@@ -1543,22 +1653,60 @@
                         </div>
                     </div>
                     
-                    <!-- Project 2 -->
+                    <!-- Project 2: GoTOON -->
                     <div class="glass-card oss-card">
                         <div class="oss-repo-info">
                             <i class="fab fa-github oss-icon"></i>
-                            <a href="https://github.com/b92c/gotoon" target="_blank" class="oss-github-link">
+                            <a href="https://github.com/b92c/gotoon" target="_blank" rel="noopener noreferrer" class="oss-github-link">
                                 <span data-i18n="visit-repo">View on GitHub</span>
                                 <i class="fas fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
-                        <h3 data-i18n="oss2-title">gotoon</h3>
+                        <h3 data-i18n="oss2-title">GoTOON</h3>
                         <p data-i18n="oss2-desc">Go library implementation of Token-Oriented Object Notation (TOON). Serializes structured data into a token-efficient format tailored for LLM prompt context reduction.</p>
                         <div class="oss-tags">
                             <span>Go</span>
                             <span>LLM</span>
                             <span>Serialization</span>
                             <span>AI Optimization</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: go-boilerplate -->
+                    <div class="glass-card oss-card">
+                        <div class="oss-repo-info">
+                            <i class="fab fa-github oss-icon"></i>
+                            <a href="https://github.com/b92c/go-boilerplate" target="_blank" rel="noopener noreferrer" class="oss-github-link">
+                                <span data-i18n="visit-repo">View on GitHub</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3 data-i18n="oss3-title">go-boilerplate</h3>
+                        <p data-i18n="oss3-desc">Clean Architecture Go boilerplate ready for AWS Lambda, API Gateway, DynamoDB, and local development with Docker Compose, LocalStack, and Serverless Framework.</p>
+                        <div class="oss-tags">
+                            <span>Go</span>
+                            <span>Clean Architecture</span>
+                            <span>LocalStack</span>
+                            <span>AWS Lambda</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: bbstack -->
+                    <div class="glass-card oss-card">
+                        <div class="oss-repo-info">
+                            <i class="fab fa-github oss-icon"></i>
+                            <a href="https://github.com/b92c/bbstack" target="_blank" rel="noopener noreferrer" class="oss-github-link">
+                                <span data-i18n="visit-repo">View on GitHub</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3 data-i18n="oss4-title">bbstack</h3>
+                        <p data-i18n="oss4-desc">Local-first context and memory control plane for AI coding agents (MCP + CLI + Hooks). Compiles token-budgeted context, isolates work/personal SQLite databases, scrubs secrets via local DLP, and consolidates learnings.</p>
+                        <div class="oss-tags">
+                            <span>Go</span>
+                            <span>AI Agents</span>
+                            <span>MCP</span>
+                            <span>Local-First</span>
                         </div>
                     </div>
                 </div>
@@ -1831,15 +1979,27 @@
                 'phil-lead-desc': 'Empoderando squads multidisciplinares, alinhando estratégia técnica ao crescimento do negócio e entregando produtos que expandem o portfólio do zero à produção.',
                 
                 'live-title': 'Projetos & Sites no Ar',
-                'live-subtitle': 'Websites, aplicações SaaS e produtos de IA atualmente ativos em produção.',
+                'live-subtitle': 'Aplicações web, plataformas SaaS e sites institucionais atualmente ativos em produção.',
+                'live-group-apps': 'Apps',
+                'live-group-sites': 'Sites',
                 'live-status': 'No Ar em Produção',
-                'live1-title': 'Encontre Já',
-                'live1-desc': 'Marketplace de serviços digitais conectando clientes a profissionais qualificados em diversas categorias, construído com foco em conversão, confiabilidade e descoberta intuitiva.',
-                'live2-title': 'PomoArch',
-                'live2-desc': 'Aplicação web de produtividade minimalista com estética inspirada em terminal/Arch Linux, combinando a técnica Pomodoro com gestão de foco para desenvolvedores.',
+                'live-app1-title': 'PomoArch',
+                'live-app1-desc': 'Aplicação web de produtividade minimalista com estética inspirada em terminal/Arch Linux, combinando a técnica Pomodoro com gestão de foco para desenvolvedores.',
+                'live-app2-title': 'Encontre Já',
+                'live-app2-desc': 'Marketplace de serviços digitais conectando clientes a profissionais qualificados em diversas categorias, construído com foco em conversão, confiabilidade e descoberta intuitiva.',
+                'live-app3-title': 'GB Hub — Gracie Barra',
+                'live-app3-desc': 'Aplicação web de gestão para academias Gracie Barra de Jiu-Jitsu, simplificando a administração de alunos, controle de frequência e operações diárias.',
+                'live-site1-title': 'Gracie Barra São Mateus',
+                'live-site1-desc': 'Site oficial da Gracie Barra São Mateus (Guriri – ES), apresentando programas de Jiu-Jitsu para todas as idades, grade de horários e agendamento de aula experimental.',
+                'live-site2-title': 'Agrimac Material de Construção',
+                'live-site2-desc': 'Site institucional da Agrimac em Guriri, São Mateus – ES (+31 anos de história), destacando catálogo de materiais de construção, credibilidade da marca e atendimento direto.',
                 'live-tag-marketplace': 'Marketplace',
                 'live-tag-productivity': 'App de Produtividade',
+                'live-tag-saas': 'SaaS / Gestão',
+                'live-tag-institutional': 'Institucional',
+                'live-tag-business': 'Negócio Local',
                 'live-tag-prod': 'Produção',
+                'live-open-app': 'Abrir App',
                 'live-visit': 'Visitar Site',
                 
                 'cases-title': 'Impacto Corporativo',
@@ -1854,11 +2014,15 @@
                 'case2-impact': 'Impacto: Match semântico em tempo real entre fretes e caminhoneiros, redução de latência de APIs com cache em Redis e observabilidade 24/7 com Datadog e Grafana.',
                 
                 'oss-title': 'Destaques Open Source',
-                'oss-subtitle': 'Minhas contribuições para a comunidade de desenvolvimento, com foco em monitoramento de containers e otimização para LLMs.',
-                'oss1-title': 'gowatch',
+                'oss-subtitle': 'Minhas contribuições para a comunidade de desenvolvimento, com foco em infraestrutura para agentes de IA, Clean Architecture em Go, monitoramento de containers e otimização para LLMs.',
+                'oss1-title': 'GoWatch',
                 'oss1-desc': 'Um monitor leve de recursos de containers Docker voltado para desenvolvimento local de microsserviços. Acompanha consumo de memória, CPU e rede em tempo real diretamente pelo terminal.',
-                'oss2-title': 'gotoon',
+                'oss2-title': 'GoTOON',
                 'oss2-desc': 'Implementação em Go da notação TOON (Token-Oriented Object Notation). Serializa dados estruturados em um formato otimizado para reduzir o consumo de tokens em prompts de LLMs.',
+                'oss3-title': 'go-boilerplate',
+                'oss3-desc': 'Boilerplate em Go com Clean Architecture pronto para AWS Lambda, API Gateway, DynamoDB e desenvolvimento local com Docker Compose, LocalStack e Serverless Framework.',
+                'oss4-title': 'bbstack',
+                'oss4-desc': 'Plano de controle local-first de contexto e memória para agentes de código com IA (MCP + CLI + Hooks). Compila contexto com orçamento de tokens, isola bancos SQLite work/personal, protege segredos com DLP local e consolida aprendizados.',
                 'visit-repo': 'Ver no GitHub',
                 
                 'exp-title': 'Jornada Profissional',
@@ -1942,15 +2106,27 @@
                 'phil-lead-desc': 'Empowering multidisciplinary squads, aligning technical strategy with business growth, and delivering portfolio-expanding products from zero to production.',
                 
                 'live-title': 'Live Projects & Products',
-                'live-subtitle': 'Websites, SaaS applications, and AI products currently live in production.',
+                'live-subtitle': 'Web apps, SaaS platforms, and institutional websites currently live in production.',
+                'live-group-apps': 'Apps',
+                'live-group-sites': 'Websites',
                 'live-status': 'Live in Production',
-                'live1-title': 'Encontre Já',
-                'live1-desc': 'Digital service marketplace connecting clients with qualified professionals across multiple categories, built with a focus on conversion, reliability, and intuitive discovery.',
-                'live2-title': 'PomoArch',
-                'live2-desc': 'Minimalist, terminal/Arch Linux-inspired Pomodoro timer web application designed to help developers sustain deep focus and track daily productivity.',
+                'live-app1-title': 'PomoArch',
+                'live-app1-desc': 'Minimalist, terminal/Arch Linux-inspired Pomodoro timer web application designed to help developers sustain deep focus and track daily productivity.',
+                'live-app2-title': 'Encontre Já',
+                'live-app2-desc': 'Digital service marketplace connecting clients with qualified professionals across multiple categories, built with a focus on conversion, reliability, and intuitive discovery.',
+                'live-app3-title': 'GB Hub — Gracie Barra',
+                'live-app3-desc': 'Management web application for Gracie Barra Jiu-Jitsu academies, streamlining student administration, attendance tracking, and daily operations.',
+                'live-site1-title': 'Gracie Barra São Mateus',
+                'live-site1-desc': 'Official website for Gracie Barra São Mateus (Guriri – ES), showcasing Jiu-Jitsu programs for all ages, class schedules, and trial class booking.',
+                'live-site2-title': 'Agrimac Material de Construção',
+                'live-site2-desc': 'Institutional website for Agrimac in Guriri, São Mateus – ES (+31 years of history), highlighting building materials catalog, brand credibility, and direct customer service.',
                 'live-tag-marketplace': 'Marketplace',
                 'live-tag-productivity': 'Productivity App',
+                'live-tag-saas': 'SaaS / Management',
+                'live-tag-institutional': 'Institutional',
+                'live-tag-business': 'Local Business',
                 'live-tag-prod': 'Production',
+                'live-open-app': 'Open App',
                 'live-visit': 'Visit Website',
                 
                 'cases-title': 'Enterprise Impact',
@@ -1965,11 +2141,15 @@
                 'case2-impact': 'Impact: Enabled real-time semantic matching between freight and drivers, cut API latencies with Redis caching, and ensured 24/7 observability via Datadog and Grafana.',
                 
                 'oss-title': 'Featured Open Source',
-                'oss-subtitle': 'My contributions to the developer community, focusing on container monitoring and LLM optimization.',
-                'oss1-title': 'gowatch',
+                'oss-subtitle': 'My contributions to the developer community, focusing on AI agent infrastructure, Clean Architecture in Go, container monitoring, and LLM optimization.',
+                'oss1-title': 'GoWatch',
                 'oss1-desc': 'A lightweight Docker container monitor for local microservices development. Tracks memory, CPU, and network resource consumption in real time directly from the CLI.',
-                'oss2-title': 'gotoon',
+                'oss2-title': 'GoTOON',
                 'oss2-desc': 'Go library implementation of Token-Oriented Object Notation (TOON). Serializes structured data into a token-efficient format tailored for LLM prompt context reduction.',
+                'oss3-title': 'go-boilerplate',
+                'oss3-desc': 'Clean Architecture Go boilerplate ready for AWS Lambda, API Gateway, DynamoDB, and local development with Docker Compose, LocalStack, and Serverless Framework.',
+                'oss4-title': 'bbstack',
+                'oss4-desc': 'Local-first context and memory control plane for AI coding agents (MCP + CLI + Hooks). Compiles token-budgeted context, isolates work/personal SQLite databases, scrubs secrets via local DLP, and consolidates learnings.',
                 'visit-repo': 'View on GitHub',
                 
                 'exp-title': 'Professional Journey',
