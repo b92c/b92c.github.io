@@ -673,6 +673,100 @@
             background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
         }
 
+        .live-featured-card {
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 2.5rem;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 198, 255, 0.08) 0%, rgba(16, 185, 129, 0.05) 50%, rgba(18, 20, 26, 0.72) 100%);
+            border: 1px solid rgba(0, 198, 255, 0.28);
+            box-shadow: 0 16px 48px rgba(0, 114, 255, 0.14);
+        }
+
+        .live-featured-card:hover {
+            border-color: rgba(0, 242, 254, 0.45);
+            transform: translateY(-4px);
+        }
+
+        .live-featured-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .live-featured-badges {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .live-featured-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #60d5ff;
+            background: rgba(0, 114, 255, 0.16);
+            border: 1px solid rgba(0, 198, 255, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .live-featured-content h3 {
+            font-size: 1.95rem;
+            margin-bottom: 0.85rem;
+            font-weight: 800;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .live-featured-content p {
+            font-size: 1.03rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .live-featured-specs {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .live-spec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+        }
+
+        .live-spec-item i {
+            color: #00c6ff;
+            font-size: 1rem;
+            margin-top: 3px;
+            width: 18px;
+            text-align: center;
+        }
+
+        .live-spec-item strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .live-spec-item span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
         .live-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -1271,6 +1365,11 @@
                 grid-template-columns: 1fr;
                 gap: 3rem;
             }
+            .live-featured-card {
+                grid-template-columns: 1fr;
+                padding: 2rem 1.5rem;
+                gap: 1.8rem;
+            }
             .live-grid, .live-grid-apps, .live-grid-sites, .cases-grid, .oss-grid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
@@ -1449,8 +1548,73 @@
         <section id="live-projects">
             <div class="container">
                 <h2 class="section-title" data-i18n="live-title">Live Projects & Products</h2>
-                <p class="section-subtitle" data-i18n="live-subtitle">Websites, SaaS applications, and AI products currently live in production.</p>
+                <p class="section-subtitle" data-i18n="live-subtitle">Web apps, interactive games, SaaS platforms, and institutional websites currently live in production.</p>
                 
+                <!-- Featured Game -->
+                <div class="live-group">
+                    <div class="live-group-header">
+                        <i class="fas fa-gamepad"></i>
+                        <h3 data-i18n="live-group-featured">Featured Release</h3>
+                    </div>
+                    <div class="glass-card live-featured-card">
+                        <div class="live-featured-content">
+                            <div class="live-featured-badges">
+                                <span class="live-featured-pill">
+                                    <i class="fas fa-star"></i>
+                                    <span data-i18n="live-featured-badge">Featured Game</span>
+                                </span>
+                                <span class="live-status-badge">
+                                    <span class="live-status-dot"></span>
+                                    <span data-i18n="live-status">Live in Production</span>
+                                </span>
+                                <span class="live-url">guardioes-guriri.b92c.dev</span>
+                            </div>
+                            <h3 data-i18n="live-feat-title">Guardiões de Guriri</h3>
+                            <p data-i18n="live-feat-desc">2D top-down pixel art educational game (Stardew Valley aesthetic) set in Guriri Island (São Mateus, ES). Built to run 100% in the browser with interactive quests, educational quizzes, XP progression, rankings, and LGPD-compliant parental consent.</p>
+                            <div class="live-tags">
+                                <span>Phaser 3</span>
+                                <span>React + TypeScript</span>
+                                <span>Fastify</span>
+                                <span>PostgreSQL + Redis</span>
+                                <span>Docker</span>
+                            </div>
+                            <div class="live-actions">
+                                <a href="https://guardioes-guriri.b92c.dev/" target="_blank" rel="noopener noreferrer" class="btn primary">
+                                    <i class="fas fa-play"></i>
+                                    <span data-i18n="live-play-game">Play Game</span>
+                                </a>
+                                <a href="https://github.com/b92c/guardioes-de-guriri" target="_blank" rel="noopener noreferrer" class="btn secondary">
+                                    <i class="fab fa-github"></i>
+                                    <span data-i18n="visit-repo">View on GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="live-featured-specs">
+                            <div class="live-spec-item">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <strong data-i18n="live-feat-spec1-title">Pixel-Perfect 2D Engine</strong>
+                                    <span data-i18n="live-feat-spec1-desc">Phaser 3 (480×270) with custom Guriri coastal palette & procedural assets</span>
+                                </div>
+                            </div>
+                            <div class="live-spec-item">
+                                <i class="fas fa-shield-halved"></i>
+                                <div>
+                                    <strong data-i18n="live-feat-spec2-title">Full-Stack & LGPD Ready</strong>
+                                    <span data-i18n="live-feat-spec2-desc">Fastify REST API, authentication, guardian consent, and persistent saves</span>
+                                </div>
+                            </div>
+                            <div class="live-spec-item">
+                                <i class="fas fa-trophy"></i>
+                                <div>
+                                    <strong data-i18n="live-feat-spec3-title">Quests, Quizzes & Ranking</strong>
+                                    <span data-i18n="live-feat-spec3-desc">Shared XP curves, educational murals, and real-time Redis leaderboards</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Apps -->
                 <div class="live-group">
                     <div class="live-group-header">
@@ -1955,7 +2119,18 @@
                 'phil-lead-desc': 'Empoderando squads multidisciplinares, alinhando estratégia técnica ao crescimento do negócio e entregando produtos que expandem o portfólio do zero à produção.',
                 
                 'live-title': 'Projetos & Sites no Ar',
-                'live-subtitle': 'Aplicações web, plataformas SaaS e sites institucionais atualmente ativos em produção.',
+                'live-subtitle': 'Aplicações web, jogos, plataformas SaaS e sites institucionais atualmente ativos em produção.',
+                'live-group-featured': 'Destaque',
+                'live-featured-badge': 'Jogo em Destaque',
+                'live-feat-title': 'Guardiões de Guriri',
+                'live-feat-desc': 'Jogo educativo em pixel art 2D top-down (estética Stardew Valley) ambientado na Ilha de Guriri (São Mateus, ES). Roda 100% no navegador com missões interativas, quizzes educativos, progressão de XP, ranking e consentimento parental (LGPD).',
+                'live-play-game': 'Jogar Agora',
+                'live-feat-spec1-title': 'Engine 2D Pixel-Perfect',
+                'live-feat-spec1-desc': 'Phaser 3 (480×270) com paleta oficial do Litoral de Guriri e assets procedurais',
+                'live-feat-spec2-title': 'Full-Stack & Adequado à LGPD',
+                'live-feat-spec2-desc': 'API REST em Fastify, autenticação, consentimento do responsável e saves persistentes',
+                'live-feat-spec3-title': 'Quests, Quizzes & Ranking',
+                'live-feat-spec3-desc': 'Curvas de XP compartilhadas, murais educativos e placar em tempo real com Redis',
                 'live-group-apps': 'Apps',
                 'live-group-sites': 'Sites',
                 'live-status': 'No Ar em Produção',
@@ -2079,7 +2254,18 @@
                 'phil-lead-desc': 'Empowering multidisciplinary squads, aligning technical strategy with business growth, and delivering portfolio-expanding products from zero to production.',
                 
                 'live-title': 'Live Projects & Products',
-                'live-subtitle': 'Web apps, SaaS platforms, and institutional websites currently live in production.',
+                'live-subtitle': 'Web apps, interactive games, SaaS platforms, and institutional websites currently live in production.',
+                'live-group-featured': 'Featured Release',
+                'live-featured-badge': 'Featured Game',
+                'live-feat-title': 'Guardiões de Guriri',
+                'live-feat-desc': '2D top-down pixel art educational game (Stardew Valley aesthetic) set in Guriri Island (São Mateus, ES). Built to run 100% in the browser with interactive quests, educational quizzes, XP progression, rankings, and LGPD-compliant parental consent.',
+                'live-play-game': 'Play Game',
+                'live-feat-spec1-title': 'Pixel-Perfect 2D Engine',
+                'live-feat-spec1-desc': 'Phaser 3 (480×270) with custom Guriri coastal palette & procedural assets',
+                'live-feat-spec2-title': 'Full-Stack & LGPD Ready',
+                'live-feat-spec2-desc': 'Fastify REST API, authentication, guardian consent, and persistent saves',
+                'live-feat-spec3-title': 'Quests, Quizzes & Ranking',
+                'live-feat-spec3-desc': 'Shared XP curves, educational murals, and real-time Redis leaderboards',
                 'live-group-apps': 'Apps',
                 'live-group-sites': 'Websites',
                 'live-status': 'Live in Production',
