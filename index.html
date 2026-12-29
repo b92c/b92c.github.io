@@ -842,7 +842,7 @@
             }
 
             .live-grid-sites {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(3, 1fr);
             }
 
             .live-card {
@@ -1050,6 +1050,25 @@
             .oss-icon {
                 font-size: 1.8rem;
                 color: var(--text-primary);
+            }
+
+            .oss-links {
+                display: flex;
+                align-items: center;
+                gap: 1.1rem;
+                flex-wrap: wrap;
+            }
+
+            .oss-site-link {
+                font-size: 1rem;
+                color: #60a5fa;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .oss-site-link:hover {
+                color: #93c5fd;
             }
 
             .oss-github-link {
@@ -2080,6 +2099,98 @@
                                     </a>
                                 </div>
                             </div>
+
+                            <!-- Site 2: GoWatch -->
+                            <div class="glass-card live-card">
+                                <div class="live-card-top">
+                                    <span class="live-status-badge">
+                                        <span class="live-status-dot"></span>
+                                        <span data-i18n="live-status"
+                                            >Live in Production</span
+                                        >
+                                    </span>
+                                    <span class="live-url"
+                                        >gowatch.b92c.dev</span
+                                    >
+                                </div>
+                                <h3 data-i18n="live-site2-title">GoWatch</h3>
+                                <p data-i18n="live-site2-desc">
+                                    Official website for GoWatch — real-time
+                                    Docker &amp; SSH observability in your
+                                    terminal, featuring CLI telemetry showcases,
+                                    docs, and quick installation.
+                                </p>
+                                <div class="live-tags">
+                                    <span data-i18n="live-tag-product-site"
+                                        >Product Site</span
+                                    >
+                                    <span>Docker &amp; SSH</span>
+                                    <span data-i18n="live-tag-prod"
+                                        >Production</span
+                                    >
+                                </div>
+                                <div class="live-actions">
+                                    <a
+                                        href="https://gowatch.b92c.dev/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn secondary"
+                                    >
+                                        <span data-i18n="live-visit"
+                                            >Visit Website</span
+                                        >
+                                        <i
+                                            class="fas fa-arrow-up-right-from-square"
+                                        ></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Site 3: bbstack -->
+                            <div class="glass-card live-card">
+                                <div class="live-card-top">
+                                    <span class="live-status-badge">
+                                        <span class="live-status-dot"></span>
+                                        <span data-i18n="live-status"
+                                            >Live in Production</span
+                                        >
+                                    </span>
+                                    <span class="live-url"
+                                        >bbstack.b92c.dev</span
+                                    >
+                                </div>
+                                <h3 data-i18n="live-site3-title">bbstack</h3>
+                                <p data-i18n="live-site3-desc">
+                                    Official website for bbstack — one brain
+                                    across every AI coding agent, highlighting
+                                    its local-first context &amp; memory control
+                                    plane via MCP, CLI, and hooks.
+                                </p>
+                                <div class="live-tags">
+                                    <span data-i18n="live-tag-product-site"
+                                        >Product Site</span
+                                    >
+                                    <span>AI Agents / MCP</span>
+                                    <span data-i18n="live-tag-prod"
+                                        >Production</span
+                                    >
+                                </div>
+                                <div class="live-actions">
+                                    <a
+                                        href="https://bbstack.b92c.dev/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn secondary"
+                                    >
+                                        <span data-i18n="live-visit"
+                                            >Visit Website</span
+                                        >
+                                        <i
+                                            class="fas fa-arrow-up-right-from-square"
+                                        ></i>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2180,19 +2291,32 @@
                         <div class="glass-card oss-card">
                             <div class="oss-repo-info">
                                 <i class="fab fa-github oss-icon"></i>
-                                <a
-                                    href="https://github.com/b92c/gowatch"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="oss-github-link"
-                                >
-                                    <span data-i18n="visit-repo"
-                                        >View on GitHub</span
+                                <div class="oss-links">
+                                    <a
+                                        href="https://gowatch.b92c.dev/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="oss-site-link"
                                     >
-                                    <i
-                                        class="fas fa-arrow-up-right-from-square"
-                                    ></i>
-                                </a>
+                                        <i class="fas fa-globe"></i>
+                                        <span data-i18n="live-visit"
+                                            >Visit Website</span
+                                        >
+                                    </a>
+                                    <a
+                                        href="https://github.com/b92c/gowatch"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="oss-github-link"
+                                    >
+                                        <span data-i18n="visit-repo"
+                                            >View on GitHub</span
+                                        >
+                                        <i
+                                            class="fas fa-arrow-up-right-from-square"
+                                        ></i>
+                                    </a>
+                                </div>
                             </div>
                             <h3 data-i18n="oss1-title">GoWatch</h3>
                             <p data-i18n="oss1-desc">
@@ -2279,19 +2403,32 @@
                         <div class="glass-card oss-card">
                             <div class="oss-repo-info">
                                 <i class="fab fa-github oss-icon"></i>
-                                <a
-                                    href="https://github.com/b92c/bbstack"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="oss-github-link"
-                                >
-                                    <span data-i18n="visit-repo"
-                                        >View on GitHub</span
+                                <div class="oss-links">
+                                    <a
+                                        href="https://bbstack.b92c.dev/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="oss-site-link"
                                     >
-                                    <i
-                                        class="fas fa-arrow-up-right-from-square"
-                                    ></i>
-                                </a>
+                                        <i class="fas fa-globe"></i>
+                                        <span data-i18n="live-visit"
+                                            >Visit Website</span
+                                        >
+                                    </a>
+                                    <a
+                                        href="https://github.com/b92c/bbstack"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="oss-github-link"
+                                    >
+                                        <span data-i18n="visit-repo"
+                                            >View on GitHub</span
+                                        >
+                                        <i
+                                            class="fas fa-arrow-up-right-from-square"
+                                        ></i>
+                                    </a>
+                                </div>
                             </div>
                             <h3 data-i18n="oss4-title">bbstack</h3>
                             <p data-i18n="oss4-desc">
@@ -2796,10 +2933,17 @@
                     "live-site1-title": "Gracie Barra São Mateus",
                     "live-site1-desc":
                         "Site oficial da Gracie Barra São Mateus (Guriri – ES), apresentando programas de Jiu-Jitsu para todas as idades, grade de horários e agendamento de aula experimental.",
+                    "live-site2-title": "GoWatch",
+                    "live-site2-desc":
+                        "Site oficial do GoWatch — observabilidade em tempo real de Docker e SSH direto no terminal, com documentação, demonstrações e guia de instalação.",
+                    "live-site3-title": "bbstack",
+                    "live-site3-desc":
+                        "Site oficial do bbstack — um único cérebro compartilhado entre todos os agentes de código com IA, apresentando arquitetura local-first, MCP, CLI e hooks.",
                     "live-tag-marketplace": "Marketplace",
                     "live-tag-productivity": "App de Produtividade",
                     "live-tag-saas": "SaaS / Gestão",
                     "live-tag-institutional": "Institucional",
+                    "live-tag-product-site": "Site de Produto",
                     "live-tag-prod": "Produção",
                     "live-open-app": "Abrir App",
                     "live-visit": "Visitar Site",
@@ -2978,10 +3122,17 @@
                     "live-site1-title": "Gracie Barra São Mateus",
                     "live-site1-desc":
                         "Official website for Gracie Barra São Mateus (Guriri – ES), showcasing Jiu-Jitsu programs for all ages, class schedules, and trial class booking.",
+                    "live-site2-title": "GoWatch",
+                    "live-site2-desc":
+                        "Official website for GoWatch — real-time Docker & SSH observability in your terminal, featuring CLI telemetry showcases, docs, and quick installation.",
+                    "live-site3-title": "bbstack",
+                    "live-site3-desc":
+                        "Official website for bbstack — one brain across every AI coding agent, highlighting its local-first context & memory control plane via MCP, CLI, and hooks.",
                     "live-tag-marketplace": "Marketplace",
                     "live-tag-productivity": "Productivity App",
                     "live-tag-saas": "SaaS / Management",
                     "live-tag-institutional": "Institutional",
+                    "live-tag-product-site": "Product Site",
                     "live-tag-prod": "Production",
                     "live-open-app": "Open App",
                     "live-visit": "Visit Website",
